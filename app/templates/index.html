@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bachat Goals</title>
+<style>
+body{font-family:'Trebuchet MS',sans-serif;background:#1d1b4b;color:#fff;max-width:760px;margin:auto;padding:1rem}
+input,button{font:inherit;padding:.6rem;border:0;border-radius:4px;min-width:0}button{background:#ffc857;color:#1d1b4b;cursor:pointer}
+form{display:flex;gap:.5rem;flex-wrap:wrap}input{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:1.5rem}
+article{background:#fff;color:#1d1b4b;padding:1rem;border-radius:12px}
+progress{width:100%;height:1.2rem;accent-color:#2a9d8f}.del{background:none;text-decoration:underline;padding:.5rem 0}
+</style>
+<h1>Bachat Goals</h1>
+<form method="post" action="/add"><input name="name" placeholder="Kis cheez ke liye bachat?" maxlength="100" required>
+<input name="target" type="number" min="1" step="0.01" placeholder="Target (Rs)" required><button>Goal banayen</button></form>
+<div class="grid">
+{% for id,name,target,saved in rows %}{% set pct = [100, (saved*100/target)|int]|min %}
+<article><h2>{{ name }}</h2><progress max="100" value="{{ pct }}"></progress>
+<p>{{ pct }}% — Rs {{ "{:,.0f}".format(saved) }} / {{ "{:,.0f}".format(target) }}</p>
+<form method="post" action="/save/{{ id }}"><input name="amount" type="number" min="1" step="0.01" placeholder="Jama amount" required><button>Jama karen</button></form>
+<form method="post" action="/delete/{{ id }}"><button class="del">Goal delete karen</button></form></article>
+{% else %}<p>Abhi koi goal nahi. Upar apna pehla goal banayen.</p>{% endfor %}
+</div>
+<p><small>Served by pod: {{ pod }}</small></p>

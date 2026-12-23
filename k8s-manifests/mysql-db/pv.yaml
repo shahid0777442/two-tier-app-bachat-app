@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata: {name: mysql-pv}
+spec:
+  capacity: {storage: 2Gi}
+  accessModes: [ReadWriteOnce]
+  storageClassName: manual
+  hostPath: {path: /var/mysql-data}
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - {key: kubernetes.io/hostname, operator: In, values: [two-tier-worker]}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: mysql-pvc, namespace: mysql-db}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: manual
+  volumeName: mysql-pv
+  resources: {requests: {storage: 2Gi}}
