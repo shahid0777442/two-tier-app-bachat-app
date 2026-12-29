@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-deployment
+  namespace: mysql-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-practice
+  template:
+    metadata:
+      labels:
+        app: mysql-practice
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.4
+          envFrom:
+            - secretRef:
+                name: mysql-secret
+          ports:
+            - containerPort: 3306
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-deployment
+  namespace: flask-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-practice
+  template:
+    metadata:
+      labels:
+        app: flask-practice
+    spec:
+      containers:
+        - name: flask
+          image: shahid00777/flask-two-tier:v2
+          envFrom:
+            - secretRef:
+                name: flask-db-secret
+          env:
+            - name: DB_HOST
+              value: mysql-service.mysql-db.svc.cluster.local
+          ports:
+            - containerPort: 5000

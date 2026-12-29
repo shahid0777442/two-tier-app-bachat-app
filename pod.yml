@@ -1,0 +1,38 @@
+# MySQL Pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mysql-pod
+  namespace: mysql-db
+  labels:
+    app: mysql-pod
+spec:
+  containers:
+    - name: mysql
+      image: mysql:8.4
+      envFrom:
+        - secretRef:
+            name: mysql-secret
+      ports:
+        - containerPort: 3306
+---
+# Flask Pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: flask-pod
+  namespace: flask-app
+  labels:
+    app: flask-pod
+spec:
+  containers:
+    - name: flask
+      image: shahid00777/flask-two-tier:v2
+      envFrom:
+        - secretRef:
+            name: flask-db-secret
+      env:
+        - name: DB_HOST
+          value: mysql-service.mysql-db.svc.cluster.local
+      ports:
+        - containerPort: 5000

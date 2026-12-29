@@ -9,7 +9,7 @@ spec:
     spec:
       containers:
         - name: flask
-          image: flask-two-tier:v1
+          image: shahid00777/flask-two-tier:v2
           ports: [{containerPort: 5000}]
           envFrom: [{secretRef: {name: flask-db-secret}}]
           env:

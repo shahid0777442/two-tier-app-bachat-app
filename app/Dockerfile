@@ -3,6 +3,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-RUN useradd -u 10001 appuser
+RUN useradd -m -u 10001 appuser
 USER 10001
 CMD ["gunicorn","-b","0.0.0.0:5000","-w","2","app:app"]
